@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satiety Edge — Cortisol Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-left">
+      <div>
+        <h1 class="app-name">Satiety Edge</h1>
+        <p class="app-tagline">Cortisol Engine</p>
+      </div>
+    </div>
+    <div class="local-badge" aria-label="Privacy status: Local Processing Only.">
+      <span class="badge-dot"></span> Local Only
+    </div>
+  </header>
+
+  <div class="problem-statement" aria-live="polite">
+    <strong>Mission:</strong> Predicting acute stress to prevent hyper-palatable food cravings.
+  </div>
+
+  <!-- ── State Banner ── -->
+  <div class="state-banner" id="stateBanner" role="region" aria-label="Current Stress State">
+    <div class="state-icon" id="stateIcon" aria-hidden="true">●</div>
+    <div class="state-info">
+      <span class="state-label" id="stateLabel">Scanning…</span>
+      <span class="state-sub" id="stateSub">Awaiting telemetry</span>
+    </div>
+    <div class="state-score" id="stateScore" aria-label="Cortisol Proxy Score">—</div>
+  </div>
+
+  <!-- ── Metrics Row ── -->
+  <div class="metrics-row" role="region" aria-label="Telemetry Metrics">
+    <div class="metric-card" tabindex="0" aria-label="Tab Switches Metric">
+      <div class="metric-val" id="tabSwitchVal">0</div>
+      <div class="metric-label">Switches / 2m</div>
+    </div>
+    <div class="metric-card" tabindex="0" aria-label="Typing Velocity Metric">
+      <div class="metric-val" id="typingVal">— <span class="unit">wpm</span></div>
+      <div class="metric-label">Baseline WPM</div>
+    </div>
+  </div>
+
+  <!-- ── Google Cloud Vision Mock ── -->
+  <div class="vision-api-section">
+    <button id="snapSnackBtn" class="vision-btn" aria-label="Snap photo of snack for Cloud Vision nutritional analysis">
+      <span aria-hidden="true">📷</span> Analyze Snack (Vision API)
+    </button>
+    <button id="simulateSpikeBtn" class="vision-btn" aria-label="Simulate a stress spike for testing" style="background: var(--red-500); margin-top: 8px;">
+      <span aria-hidden="true">🚨</span> Simulate Stress Spike
+    </button>
+    <div id="visionResult" class="vision-result" aria-live="assertive" hidden></div>
+  </div>
+
+  <!-- ── Graph Section ── -->
+  <section class="graph-section" aria-label="Stress vs Satiety Timeline Graph">
+    <div class="graph-header">
+      <span class="graph-title">Cortisol Proxy Timeline</span>
+    </div>
+    <div class="chart-wrap">
+      <svg id="sparklineSvg" viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="sparkFill" fill="url(#fillGrad)"/>
+        <path id="sparkLine" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>
+        <circle id="sparkDot" r="4" fill="#f59e0b"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <button class="reset-btn" id="resetBtn" aria-label="Reset telemetry data">Reset Session</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
